@@ -1,0 +1,132 @@
+
+/* ==========================================================================
+   RetailOS colors: brand palette + light/dark semantic colors.
+   Components must use the semantic tokens (--color-*), not the brand values.
+   ========================================================================== */
+
+/* Brand palette (raw values) */
+:root {
+  --brand-dust-grey: #E4E9E5;
+  --brand-dry-sage: #A8D5B8;
+  --brand-fern: #269B65;
+  --brand-hunter-green: #18794E;
+  --brand-pine-teal: #172D23;
+}
+
+/* Light theme (default) */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F5F7F6;
+  --color-overlay: rgba(23, 45, 35, 0.45);
+
+  /* Borders */
+  --color-border: #E4E9E5;
+  --color-border-strong: #CCD5CE;
+
+  /* Text */
+  --color-heading: #172D23;
+  --color-text: #293A30;
+  --color-text-muted: #64736A;
+  --color-text-subtle: #8B9790;
+  --color-text-inverse: #FFFFFF;
+
+  /* Primary */
+  --color-primary: #269B65;
+  --color-primary-hover: #18794E;
+  --color-primary-soft: #E7F4EC;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #A8D5B8;
+  --color-focus-ring: rgba(38, 155, 101, 0.3);
+
+  /* Sidebar */
+  --color-sidebar-bg: #FFFFFF;
+  --color-sidebar-text: #293A30;
+  --color-sidebar-text-muted: #78857C;
+  --color-sidebar-hover: #F5F7F6;
+  --color-sidebar-active-bg: #E7F4EC;
+  --color-sidebar-active-text: #18794E;
+
+  /* Status */
+  --color-success: #218653;
+  --color-success-soft: #E5F4EB;
+  --color-warning: #B7791F;
+  --color-warning-soft: #FFF4DF;
+  --color-danger: #D14343;
+  --color-danger-soft: #FCEAEA;
+  --color-info: #287BA8;
+  --color-info-soft: #E7F2F9;
+
+  /* Charts */
+  --color-chart-1: #269B65;
+  --color-chart-2: #8BC9A1;
+  --color-chart-3: #344E41;
+  --color-chart-4: #E5A444;
+  --color-chart-grid: #E4E9E5;
+
+  /* Shadow color (used by shadow tokens) */
+  --shadow-color: rgba(23, 45, 35, 0.08);
+}
+
+
+/* Dark theme */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-bg: #111318;
+  --color-surface: #1A1D24;
+  --color-surface-muted: #222630;
+  --color-overlay: rgba(0, 0, 0, 0.68);
+
+  /* Borders */
+  --color-border: #303541;
+  --color-border-strong: #454C5B;
+
+  /* Text */
+  --color-heading: #F3F4F6;
+  --color-text: #E1E4EA;
+  --color-text-muted: #A0A7B4;
+  --color-text-subtle: #7D8593;
+  --color-text-inverse: #111318;
+
+  /* Primary */
+--color-primary: #269B65;
+--color-primary-hover: #35B477;
+--color-primary-soft: #1D382B;
+--color-on-primary: #FFFFFF;
+--color-accent: #A8D5B8;
+--color-focus-ring: rgba(38, 155, 101, 0.4);
+
+  /* Sidebar */
+  --color-sidebar-bg: #171A21;
+  --color-sidebar-text: #E1E4EA;
+  --color-sidebar-text-muted: #9BA3B1;
+  --color-sidebar-hover: #252A34;
+--color-sidebar-active-bg: #1D382B;
+--color-sidebar-active-text: #65C993;
+
+  /* Status */
+  --color-success: #62C995;
+  --color-success-soft: #1D382D;
+  --color-warning: #E8B45D;
+  --color-warning-soft: #40331F;
+  --color-danger: #EF7777;
+  --color-danger-soft: #422527;
+  --color-info: #76B8E8;
+  --color-info-soft: #1E3447;
+
+  /* Charts */
+--color-chart-1: #269B65;
+--color-chart-2: #62C995;
+--color-chart-3: #A8D5B8;
+--color-chart-4: #E5B45D;
+  --color-chart-grid: #303541;
+
+  /* Shadow color */
+  --shadow-color: rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,18 @@
+"use client";
+
+import { useEffect } from "react";
+import { useUIStore } from "@/store/ui-store";
+
+export function ThemeSync() {
+  const theme = useUIStore((state) => state.theme);
+
+  useEffect(() => {
+    void useUIStore.persist.rehydrate();
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  return null;
+}
