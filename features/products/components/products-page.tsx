@@ -20,222 +20,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Pagination } from "@/components/shared/pagination/pagination";
 import { formatCurrency } from "@/lib/utils/format-currency";
+
+import { mockProducts, productCategories } from "../mock/mock-products";
+import type {
+  Product,
+  StockFilter,
+  StatusFilter,
+} from "../types/product.types";
 
 import styles from "./products-page.module.css";
 
-type ProductStatus = "Active" | "Inactive";
-
-type Product = {
-  id: string;
-  name: string;
-  sku: string;
-  barcode: string;
-  category: string;
-  brand: string;
-  unit: string;
-  purchasePrice: number;
-  sellingPrice: number;
-  stock: number;
-  minStock: number;
-  status: ProductStatus;
-  trackStock: boolean;
-};
-
-const mockProducts: Product[] = [
-  {
-    id: "1",
-    name: "Milk Pack 1L",
-    sku: "MLK-001",
-    barcode: "8964001234561",
-    category: "Dairy",
-    brand: "Olper's",
-    unit: "Piece",
-    purchasePrice: 245,
-    sellingPrice: 280,
-    stock: 45,
-    minStock: 15,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "2",
-    name: "Brown Bread",
-    sku: "BRD-001",
-    barcode: "8964001234562",
-    category: "Bakery",
-    brand: "Dawn",
-    unit: "Piece",
-    purchasePrice: 145,
-    sellingPrice: 180,
-    stock: 24,
-    minStock: 10,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "3",
-    name: "Cooking Oil 1L",
-    sku: "OIL-001",
-    barcode: "8964001234563",
-    category: "Grocery",
-    brand: "Dalda",
-    unit: "Bottle",
-    purchasePrice: 490,
-    sellingPrice: 550,
-    stock: 8,
-    minStock: 15,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "4",
-    name: "Sugar 1KG",
-    sku: "SGR-001",
-    barcode: "8964001234564",
-    category: "Grocery",
-    brand: "Local",
-    unit: "Packet",
-    purchasePrice: 145,
-    sellingPrice: 170,
-    stock: 60,
-    minStock: 20,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "5",
-    name: "Eggs (Dozen)",
-    sku: "EGG-001",
-    barcode: "8964001234565",
-    category: "Dairy",
-    brand: "Farm Fresh",
-    unit: "Dozen",
-    purchasePrice: 320,
-    sellingPrice: 360,
-    stock: 15,
-    minStock: 20,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "6",
-    name: "Tea 190g",
-    sku: "TEA-001",
-    barcode: "8964001234566",
-    category: "Grocery",
-    brand: "Tapal",
-    unit: "Pack",
-    purchasePrice: 445,
-    sellingPrice: 490,
-    stock: 32,
-    minStock: 12,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "7",
-    name: "Mineral Water",
-    sku: "WTR-001",
-    barcode: "8964001234567",
-    category: "Beverages",
-    brand: "Aquafina",
-    unit: "Bottle",
-    purchasePrice: 75,
-    sellingPrice: 100,
-    stock: 50,
-    minStock: 15,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "8",
-    name: "Butter 200g",
-    sku: "BTR-001",
-    barcode: "8964001234568",
-    category: "Dairy",
-    brand: "Nurpur",
-    unit: "Pack",
-    purchasePrice: 370,
-    sellingPrice: 420,
-    stock: 12,
-    minStock: 15,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "9",
-    name: "Chocolate Biscuits",
-    sku: "BSC-001",
-    barcode: "8964001234569",
-    category: "Snacks",
-    brand: "LU",
-    unit: "Pack",
-    purchasePrice: 55,
-    sellingPrice: 70,
-    stock: 0,
-    minStock: 10,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "10",
-    name: "Rice 1KG",
-    sku: "RIC-001",
-    barcode: "8964001234570",
-    category: "Grocery",
-    brand: "Basmati",
-    unit: "Packet",
-    purchasePrice: 280,
-    sellingPrice: 330,
-    stock: 38,
-    minStock: 10,
-    status: "Active",
-    trackStock: true,
-  },
-  {
-    id: "11",
-    name: "Orange Juice",
-    sku: "JUC-001",
-    barcode: "8964001234571",
-    category: "Beverages",
-    brand: "Nestle",
-    unit: "Bottle",
-    purchasePrice: 155,
-    sellingPrice: 190,
-    stock: 18,
-    minStock: 10,
-    status: "Inactive",
-    trackStock: true,
-  },
-  {
-    id: "12",
-    name: "Potato Chips",
-    sku: "CHP-001",
-    barcode: "8964001234572",
-    category: "Snacks",
-    brand: "Lays",
-    unit: "Pack",
-    purchasePrice: 45,
-    sellingPrice: 60,
-    stock: 25,
-    minStock: 10,
-    status: "Active",
-    trackStock: true,
-  },
-];
-
-const categories = [
-  "All Categories",
-  "Grocery",
-  "Dairy",
-  "Bakery",
-  "Beverages",
-  "Snacks",
-];
-
-type StockFilter = "all" | "low" | "out";
-type StatusFilter = "all" | "Active" | "Inactive";
+const PAGE_SIZE = 8;
 
 function getStockState(product: Product) {
   if (!product.trackStock) return "Not tracked";
@@ -249,6 +46,7 @@ export function ProductsPage() {
   const [category, setCategory] = useState("All Categories");
   const [stockFilter, setStockFilter] = useState<StockFilter>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -286,6 +84,13 @@ export function ProductsPage() {
     });
   }, [search, category, stockFilter, statusFilter]);
 
+  const totalPages = Math.ceil(filteredProducts.length / PAGE_SIZE);
+
+  const paginatedProducts = useMemo(() => {
+    const startIndex = (currentPage - 1) * PAGE_SIZE;
+    return filteredProducts.slice(startIndex, startIndex + PAGE_SIZE);
+  }, [filteredProducts, currentPage]);
+
   const activeCount = mockProducts.filter(
     (product) => product.status === "Active",
   ).length;
@@ -305,6 +110,18 @@ export function ProductsPage() {
     (product) => product.trackStock,
   ).length;
 
+  function resetPagination() {
+    setCurrentPage(1);
+  }
+
+  function clearFilters() {
+    setSearch("");
+    setCategory("All Categories");
+    setStockFilter("all");
+    setStatusFilter("all");
+    setCurrentPage(1);
+  }
+
   return (
     <main className={styles.page}>
       <header className={styles.pageHeader}>
@@ -321,8 +138,10 @@ export function ProductsPage() {
         <div className={styles.headerActions}>
           <Button asChild className={styles.addButton}>
             <Link href="/products/new">
-              <Plus size={16} />
-              Add Product
+              <span className={styles.addButtonIcon}>
+                <Plus size={16} />
+              </span>
+              <span>Add Product</span>
             </Link>
           </Button>
         </div>
@@ -388,7 +207,10 @@ export function ProductsPage() {
             <Search size={17} />
             <Input
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                resetPagination();
+              }}
               placeholder="Search product, SKU, barcode or brand..."
               className={styles.searchInput}
             />
@@ -398,11 +220,14 @@ export function ProductsPage() {
             <SlidersHorizontal size={15} />
             <select
               value={category}
-              onChange={(event) => setCategory(event.target.value)}
+              onChange={(event) => {
+                setCategory(event.target.value);
+                resetPagination();
+              }}
               aria-label="Filter by category"
               className={styles.filterSelect}
             >
-              {categories.map((item) => (
+              {productCategories.map((item) => (
                 <option key={item} value={item}>
                   {item}
                 </option>
@@ -414,9 +239,10 @@ export function ProductsPage() {
             <Boxes size={15} />
             <select
               value={stockFilter}
-              onChange={(event) =>
-                setStockFilter(event.target.value as StockFilter)
-              }
+              onChange={(event) => {
+                setStockFilter(event.target.value as StockFilter);
+                resetPagination();
+              }}
               aria-label="Filter by stock"
               className={styles.filterSelect}
             >
@@ -429,9 +255,10 @@ export function ProductsPage() {
           <div className={styles.selectWrapper}>
             <select
               value={statusFilter}
-              onChange={(event) =>
-                setStatusFilter(event.target.value as StatusFilter)
-              }
+              onChange={(event) => {
+                setStatusFilter(event.target.value as StatusFilter);
+                resetPagination();
+              }}
               aria-label="Filter by status"
               className={styles.filterSelect}
             >
@@ -459,7 +286,7 @@ export function ProductsPage() {
             </thead>
 
             <tbody>
-              {filteredProducts.map((product) => {
+              {paginatedProducts.map((product) => {
                 const stockState = getStockState(product);
 
                 return (
@@ -581,12 +408,7 @@ export function ProductsPage() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => {
-                  setSearch("");
-                  setCategory("All Categories");
-                  setStockFilter("all");
-                  setStatusFilter("all");
-                }}
+                onClick={clearFilters}
               >
                 Clear Filters
               </Button>
@@ -594,10 +416,21 @@ export function ProductsPage() {
           )}
         </div>
 
+        {filteredProducts.length > 0 && (
+          <Pagination
+            currentPage={currentPage}
+            totalItems={filteredProducts.length}
+            pageSize={PAGE_SIZE}
+            onPageChange={(page) => setCurrentPage(
+              Math.min(Math.max(page, 1), totalPages),
+            )}
+          />
+        )}
+
         <footer className={styles.tableFooter}>
           <span>
-            Showing <strong>{filteredProducts.length}</strong> of{" "}
-            <strong>{mockProducts.length}</strong> products
+            Showing <strong>{paginatedProducts.length}</strong> of{" "}
+            <strong>{filteredProducts.length}</strong> filtered products
           </span>
           <span className={styles.trackingNote}>
             <Boxes size={14} />
