@@ -1,4 +1,4 @@
-import { SalesPage } from "@/features/sales/components/sales-page";
+import { SalesPage } from "@/features/app/sales/components/sales-page";
 
 export default function Page() {
   return <SalesPage />;

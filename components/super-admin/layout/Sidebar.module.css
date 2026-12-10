@@ -1,0 +1,255 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sidebar);
+
+  display: flex;
+  flex-direction: column;
+
+  width: var(--sidebar-width);
+  height: 100vh;
+  overflow: hidden;
+
+  background: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+
+  border-right: var(--border-width) solid var(--color-border);
+
+  transition:
+    width var(--duration-base) var(--ease-standard);
+}
+
+/* Brand */
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-3);
+
+  height: var(--topbar-height);
+  padding: 0 var(--space-4);
+
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+
+  width: var(--space-8);
+  height: var(--space-8);
+
+  border-radius: var(--radius-md);
+
+  background: var(--color-sidebar-active-bg);
+  color: var(--color-sidebar-active-text);
+}
+
+.brandContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.brandName {
+  color: var(--color-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.brandLabel {
+  color: var(--color-text-muted);
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 1.2px;
+}
+
+.closeButton {
+  display: none;
+  flex-shrink: 0;
+  place-items: center;
+
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+
+  margin-left: auto;
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+
+  color: var(--color-sidebar-text);
+}
+
+.closeButton:hover {
+  background: var(--color-sidebar-hover);
+}
+
+/* Navigation */
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-3);
+}
+
+.nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nav::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+.sectionLabel {
+  margin: 0 var(--space-2) var(--space-3);
+
+  color: var(--color-text-subtle);
+
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.9px;
+  white-space: nowrap;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  padding: 0;
+  list-style: none;
+}
+
+.link,
+.collapseButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  width: 100%;
+  height: var(--control-height-md);
+
+  padding: 0 var(--space-3);
+
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.link {
+  color: var(--color-sidebar-text);
+}
+
+.collapseButton {
+  color: var(--color-sidebar-text-muted);
+  cursor: pointer;
+}
+
+.link svg,
+.collapseButton svg {
+  flex-shrink: 0;
+}
+
+.link:hover,
+.collapseButton:hover {
+  background: var(--color-sidebar-hover);
+}
+
+.link[data-active="true"] {
+  background: var(--color-sidebar-active-bg);
+  color: var(--color-sidebar-active-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.link:focus-visible,
+.collapseButton:focus-visible,
+.closeButton:focus-visible {
+  outline-color: var(--color-primary);
+}
+
+/* Footer */
+
+.footer {
+  flex-shrink: 0;
+
+  padding: var(--space-3);
+
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* Desktop collapsed state */
+
+@media (min-width: 1024px) {
+  .sidebar[data-collapsed="true"] {
+    width: var(--sidebar-width-collapsed);
+  }
+
+  .sidebar[data-collapsed="true"] .label,
+  .sidebar[data-collapsed="true"] .brandContent,
+  .sidebar[data-collapsed="true"] .sectionLabel {
+    display: none;
+  }
+
+  .sidebar[data-collapsed="true"] .brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar[data-collapsed="true"] .link,
+  .sidebar[data-collapsed="true"] .collapseButton {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+/* Mobile and tablet drawer */
+
+@media (max-width: 1023px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+
+    width: var(--sidebar-width);
+    max-width: 85vw;
+
+    visibility: hidden;
+
+    box-shadow: var(--shadow-lg);
+
+    transform: translateX(-100%);
+
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .sidebar[data-open="true"] {
+    visibility: visible;
+    transform: translateX(0);
+    transition-delay: 0s;
+  }
+
+  .closeButton {
+    display: grid;
+  }
+
+  .footer {
+    display: none;
+  }
+}

@@ -1,0 +1,118 @@
+
+import type {
+  BackupRecord,
+  SyncOperation,
+} from "../types/backup-sync.types";
+
+export const mockSyncOperations: SyncOperation[] = [
+  {
+    id: "SYNC-001",
+    reference: "INV-2026-1042",
+    type: "Sale",
+    description: "Offline POS sale",
+    createdAt: "2026-12-10T10:35:00",
+    status: "Pending",
+    attempts: 0,
+  },
+  {
+    id: "SYNC-002",
+    reference: "PAY-2026-0281",
+    type: "Customer Payment",
+    description: "Customer payment received",
+    createdAt: "2026-12-10T10:22:00",
+    status: "Failed",
+    attempts: 2,
+    error: "Connection timed out. Please retry.",
+  },
+  {
+    id: "SYNC-003",
+    reference: "PUR-2026-0158",
+    type: "Purchase",
+    description: "Supplier purchase entry",
+    createdAt: "2026-12-10T09:48:00",
+    status: "Synced",
+    attempts: 1,
+  },
+  {
+    id: "SYNC-004",
+    reference: "EXP-2026-0092",
+    type: "Expense",
+    description: "Shop electricity expense",
+    createdAt: "2026-12-10T09:15:00",
+    status: "Pending",
+    attempts: 0,
+  },
+  {
+    id: "SYNC-005",
+    reference: "STK-2026-0045",
+    type: "Stock Adjustment",
+    description: "Damaged stock adjustment",
+    createdAt: "2026-12-10T08:50:00",
+    status: "Failed",
+    attempts: 3,
+    error: "Validation failed. Review the operation.",
+  },
+  {
+    id: "SYNC-006",
+    reference: "INV-2026-1041",
+    type: "Sale",
+    description: "Offline POS sale",
+    createdAt: "2026-12-10T08:20:00",
+    status: "Synced",
+    attempts: 1,
+  },
+  {
+    id: "SYNC-007",
+    reference: "PAY-2026-0280",
+    type: "Customer Payment",
+    description: "Partial customer collection",
+    createdAt: "2026-12-09T18:30:00",
+    status: "Synced",
+    attempts: 1,
+  },
+  {
+    id: "SYNC-008",
+    reference: "INV-2026-1040",
+    type: "Sale",
+    description: "Offline POS sale",
+    createdAt: "2026-12-09T17:45:00",
+    status: "Pending",
+    attempts: 0,
+  },
+];
+
+export const mockBackupRecords: BackupRecord[] = [
+  {
+    id: "BKP-008",
+    name: "RetailOS_Backup_10_Dec_2026",
+    size: "24.8 MB",
+    createdAt: "2026-12-10T08:00:00",
+    status: "Completed",
+    createdBy: "Owner",
+  },
+  {
+    id: "BKP-007",
+    name: "RetailOS_Backup_09_Dec_2026",
+    size: "24.2 MB",
+    createdAt: "2026-12-09T08:00:00",
+    status: "Completed",
+    createdBy: "Owner",
+  },
+  {
+    id: "BKP-006",
+    name: "RetailOS_Backup_08_Dec_2026",
+    size: "23.9 MB",
+    createdAt: "2026-12-08T08:00:00",
+    status: "Completed",
+    createdBy: "Owner",
+  },
+  {
+    id: "BKP-005",
+    name: "RetailOS_Backup_07_Dec_2026",
+    size: "23.5 MB",
+    createdAt: "2026-12-07T08:00:00",
+    status: "Failed",
+    createdBy: "System",
+  },
+];
+

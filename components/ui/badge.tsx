@@ -7,6 +7,8 @@ type BadgeVariant =
   | "destructive"
   | "outline"
   | "ghost"
+  | "warning"
+  | "success"
   | "link";
 
 interface BadgeProps extends React.ComponentProps<"span"> {
@@ -20,6 +22,8 @@ const variantStyles: Record<BadgeVariant, string> = {
   destructive: "bg-destructive/10 text-destructive",
   outline: "border border-border text-foreground",
   ghost: "bg-transparent text-foreground hover:bg-muted",
+  warning: "bg-transparent text-foreground hover:bg-muted",
+  success: "bg-transparent text-foreground hover:bg-muted",
   link: "bg-transparent text-primary underline-offset-4 hover:underline",
 };
 

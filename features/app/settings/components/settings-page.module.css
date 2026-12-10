@@ -1,0 +1,820 @@
+
+.page {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--color-text);
+}
+
+/* Header */
+.pageHeader,
+.titleRow,
+.headerActions,
+.sectionHeaderRow,
+.contentHeader,
+.panelFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pageHeader {
+  flex-wrap: wrap;
+}
+
+.titleRow {
+  justify-content: flex-start;
+}
+
+.pageTitle {
+  color: var(--color-heading);
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.pageDescription {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.pageBadge {
+  border: 0;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 10px;
+}
+
+.saveButton {
+  height: 40px;
+  gap: 7px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.saveButton:hover {
+  background: var(--color-primary-hover);
+}
+
+/* Main panel */
+.settingsPanel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: var(--color-surface);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 25px;
+  padding: 0 17px;
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+
+.tab,
+.activeTab {
+  position: relative;
+  display: inline-flex;
+  height: 56px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab {
+  color: var(--color-text-muted);
+}
+
+.tab:hover {
+  color: var(--color-heading);
+}
+
+.activeTab {
+  color: var(--color-primary);
+}
+
+.activeTab::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--color-primary);
+  content: "";
+}
+
+/* Content heading */
+.contentHeader {
+  min-height: 68px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contentHeader h2 {
+  color: var(--color-heading);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.contentHeader p {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.savedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  font-size: 10px;
+}
+
+/* Content sections */
+.settingsContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.settingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding: 22px 19px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.settingsSection:last-child {
+  border-bottom: 0;
+}
+
+.sectionHeading h3 {
+  color: var(--color-heading);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.sectionHeading p {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sectionHeaderRow {
+  align-items: flex-start;
+}
+
+/* Form */
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 15px;
+}
+
+.formField {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fieldLabel {
+  color: var(--color-heading);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.formField input {
+  height: 39px;
+  border-color: var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+  color: var(--color-heading);
+  font-size: 11px;
+}
+
+.formField input:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus);
+}
+
+.formSelect {
+  width: 100%;
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  outline: none;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.formSelect:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus);
+}
+
+.formSelect option {
+  background: var(--color-surface);
+  color: var(--color-heading);
+}
+
+.fieldHint {
+  color: var(--color-text-subtle);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+/* Business logo */
+.businessIdentity,
+.profileIdentity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logoPreview {
+  display: flex;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 10px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.logoInfo {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.logoInfo > strong {
+  color: var(--color-heading);
+  font-size: 12px;
+}
+
+.logoInfo > small {
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.uploadButton {
+  display: inline-flex;
+  height: 29px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  padding: 0 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.uploadButton:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.uploadButton input {
+  display: none;
+}
+
+.logoInfo .fileName {
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Branches */
+.branchList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.branchCard {
+  display: flex;
+  min-width: 0;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+}
+
+.branchIcon {
+  display: flex;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.branchContent {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.branchTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.branchTitle strong {
+  color: var(--color-heading);
+  font-size: 11px;
+}
+
+.primaryBadge {
+  border: 0;
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  font-size: 9px;
+}
+
+.branchContent > small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.branchContent > small svg {
+  flex: 0 0 auto;
+  color: var(--color-text-subtle);
+}
+
+.branchEditGrid {
+  display: grid;
+  gap: 7px;
+  margin-top: 5px;
+}
+
+.branchEditGrid input {
+  height: 32px;
+  font-size: 10px;
+}
+
+.addBranchForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+}
+
+.addBranchForm > strong {
+  color: var(--color-heading);
+  font-size: 11px;
+}
+
+.addBranchFields {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 8px;
+}
+
+.addBranchFields input {
+  height: 36px;
+  font-size: 10px;
+}
+
+.addBranchFields button {
+  height: 36px;
+  gap: 5px;
+  font-size: 10px;
+}
+
+/* Financial payment methods */
+.subSection {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.paymentGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.paymentOption {
+  display: flex;
+  min-width: 0;
+  min-height: 52px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+.paymentOption:hover {
+  border-color: var(--color-primary);
+}
+
+.paymentEnabled {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.paymentOption > strong {
+  flex: 1;
+  color: var(--color-heading);
+  font-size: 11px;
+}
+
+.paymentCheck {
+  display: flex;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.paymentEnabled .paymentCheck {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.enabledBadge,
+.disabledBadge {
+  border: 0;
+  font-size: 9px;
+}
+
+.enabledBadge {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.disabledBadge {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+/* Toggles */
+.toggleList {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggleRow {
+  display: flex;
+  min-height: 67px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.toggleRow:last-child {
+  border-bottom: 0;
+}
+
+.toggleText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.toggleText strong {
+  color: var(--color-heading);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.toggleText small {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.toggle {
+  position: relative;
+  display: flex;
+  width: 38px;
+  height: 21px;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--color-border-strong);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.toggle span {
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 150ms ease;
+}
+
+.toggleOn {
+  background: var(--color-primary);
+}
+
+.toggleOn span {
+  transform: translateX(17px);
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+/* Notes */
+.infoNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+}
+
+.infoNote svg {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+}
+
+.infoNote p {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Profile and security */
+.profileIdentity {
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface-muted);
+}
+
+.profileAvatar {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.profileIdentity > div:last-child {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profileIdentity strong {
+  color: var(--color-heading);
+  font-size: 13px;
+}
+
+.profileIdentity small {
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.securityCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.securityIcon {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.securityContent {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.securityContent strong {
+  color: var(--color-heading);
+  font-size: 11px;
+}
+
+.securityContent p {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Footer */
+.panelFooter {
+  min-height: 62px;
+  flex-wrap: wrap;
+  padding: 11px 18px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.panelFooter > span {
+  color: var(--color-text-subtle);
+  font-size: 10px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .branchList {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    gap: 15px;
+  }
+
+  .pageTitle {
+    font-size: 21px;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+  }
+
+  .headerActions,
+  .headerActions button {
+    width: 100%;
+  }
+
+  .tabs {
+    gap: 18px;
+    padding: 0 12px;
+  }
+
+  .contentHeader {
+    align-items: flex-start;
+    padding: 13px;
+  }
+
+  .settingsSection {
+    gap: 16px;
+    padding: 17px 13px;
+  }
+
+  .addBranchFields {
+    grid-template-columns: 1fr;
+  }
+
+  .addBranchFields button {
+    width: 100%;
+  }
+
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .panelFooter {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 13px;
+  }
+
+  .panelFooter button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .titleRow {
+    flex-wrap: wrap;
+  }
+
+  .pageDescription {
+    max-width: 290px;
+    line-height: 1.5;
+  }
+
+  .formGrid,
+  .paymentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fullWidth {
+    grid-column: auto;
+  }
+
+  .businessIdentity {
+    align-items: flex-start;
+  }
+
+  .securityCard {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .securityContent {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .securityCard > :last-child {
+    margin-left: 50px;
+  }
+
+  .contentHeader {
+    flex-direction: column;
+  }
+}
+

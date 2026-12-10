@@ -1,0 +1,171 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sidebar);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+  border-right: var(--border-width) solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--topbar-height);
+  padding: 0 var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--color-sidebar-active-bg);
+  color: var(--color-sidebar-active-text);
+}
+
+.brandName {
+  color: var(--color-sidebar-active-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+.closeButton {
+  display: none;
+  place-items: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  margin-left: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-sidebar-text);
+}
+
+.closeButton:hover {
+  background: var(--color-sidebar-hover);
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.link,
+.collapseButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: var(--control-height-md);
+  padding: 0 var(--space-3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.link {
+  color: var(--color-sidebar-text);
+}
+
+.collapseButton {
+  color: var(--color-sidebar-text-muted);
+}
+
+.link svg,
+.collapseButton svg {
+  flex-shrink: 0;
+}
+
+.link:hover,
+.collapseButton:hover {
+  background: var(--color-sidebar-hover);
+}
+
+.link[data-active="true"] {
+  background: var(--color-sidebar-active-bg);
+  color: var(--color-sidebar-active-text);
+}
+
+.link:focus-visible,
+.collapseButton:focus-visible,
+.closeButton:focus-visible {
+  outline-color: var(--color-sidebar-active-text);
+}
+
+.footer {
+  flex-shrink: 0;
+  padding: var(--space-3);
+  border-top: var(--border-width) solid var(--color-sidebar-hover);
+}
+
+/* Desktop: collapsed (icon only) state */
+@media (min-width: 1024px) {
+  .sidebar[data-collapsed="true"] .label,
+  .sidebar[data-collapsed="true"] .brandName {
+    display: none;
+  }
+
+  .sidebar[data-collapsed="true"] .brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar[data-collapsed="true"] .link,
+  .sidebar[data-collapsed="true"] .collapseButton {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+/* Mobile and tablet: off-canvas drawer */
+@media (max-width: 1023px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    max-width: 85vw;
+    visibility: hidden;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-100%);
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .sidebar[data-open="true"] {
+    visibility: visible;
+    transform: translateX(0);
+    transition-delay: 0s;
+  }
+
+  .closeButton {
+    display: grid;
+  }
+
+  .footer {
+    display: none;
+  }
+}
