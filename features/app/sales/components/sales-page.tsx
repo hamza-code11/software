@@ -20,7 +20,7 @@ import type { Sale, SaleStatus } from "../types/sales.types";
 import { formatCurrency } from "@/lib/utils/format-currency";
 import { formatDate } from "@/lib/utils/format-date";
 
-import { Pagination } from "@/components/app/shared/pagination/pagination";
+import { Pagination } from "@/components/ui/pagination/pagination";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";

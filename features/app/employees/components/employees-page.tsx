@@ -21,7 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Pagination } from "@/components/app/shared/pagination/pagination";
+import { Pagination } from "@/components/ui/pagination/pagination";
 
 import {
   employeeRoles,

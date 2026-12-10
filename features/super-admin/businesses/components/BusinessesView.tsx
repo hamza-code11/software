@@ -5,13 +5,10 @@ import { useMemo, useState } from "react";
 import {
   Building2,
   CalendarDays,
-  ChevronLeft,
-  ChevronRight,
   Eye,
   Filter,
   Mail,
   MapPin,
-  MoreHorizontal,
   Phone,
   Search,
   ShieldCheck,
@@ -27,6 +24,7 @@ import type {
 
 import { PageHeader } from "@/components/app/shared/PageHeader";
 import { Card } from "@/components/ui/card";
+import { Pagination } from "@/components/ui/pagination/pagination";
 
 import {
   initialBusinesses,
@@ -39,7 +37,7 @@ import {
 
 import styles from "./BusinessesView.module.css";
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 8;
 
 const formatDate = (date: string) =>
   new Intl.DateTimeFormat("en-PK", {
@@ -114,40 +112,46 @@ export function BusinessesView() {
 
   const stats = [
     {
-      label: "Total businesses",
+      label: "Total Businesses",
       value: businesses.length,
-      helper: "All registered accounts",
+      description: "All registered accounts",
       icon: Building2,
       tone: "primary",
     },
     {
-      label: "Active businesses",
+      label: "Active Businesses",
       value: businesses.filter(
-        (item) => item.status === "active",
+        (business) => business.status === "active",
       ).length,
-      helper: "Currently operational",
+      description: "Currently operational",
       icon: ShieldCheck,
       tone: "success",
     },
     {
-      label: "Trial businesses",
+      label: "Trial Businesses",
       value: businesses.filter(
-        (item) => item.status === "trial",
+        (business) => business.status === "trial",
       ).length,
-      helper: "Using trial access",
+      description: "Using trial access",
       icon: CalendarDays,
       tone: "warning",
     },
     {
       label: "Suspended",
       value: businesses.filter(
-        (item) => item.status === "suspended",
+        (business) => business.status === "suspended",
       ).length,
-      helper: "Access restricted",
+      description: "Access restricted",
       icon: Store,
       tone: "danger",
     },
   ];
+
+  const hasFilters =
+    search !== "" ||
+    statusFilter !== "all" ||
+    typeFilter !== "all" ||
+    planFilter !== "all";
 
   const resetFilters = () => {
     setSearch("");
@@ -174,34 +178,30 @@ export function BusinessesView() {
     );
 
     if (selectedBusiness?.id === businessToChange.id) {
-      setSelectedBusiness({
-        ...selectedBusiness,
-        status: nextStatus,
-      });
+      setSelectedBusiness((current) =>
+        current
+          ? { ...current, status: nextStatus }
+          : null,
+      );
     }
 
     setBusinessToChange(null);
   };
 
-  const hasFilters =
-    search !== "" ||
-    statusFilter !== "all" ||
-    typeFilter !== "all" ||
-    planFilter !== "all";
-
   return (
     <div className={styles.page}>
       <PageHeader
         title="Businesses"
-        description="Manage registered businesses and their access to the RetailOS platform."
+        description="Manage registered businesses, account information and platform access."
         actions={
-          <div className={styles.headerMeta}>
-            <span className={styles.liveDot} />
-            Platform overview
-          </div>
+          <span className={styles.headerLabel}>
+            <span />
+            Platform Management
+          </span>
         }
       />
 
+      {/* Statistics */}
       <section
         className={styles.statsGrid}
         aria-label="Business statistics"
@@ -211,51 +211,47 @@ export function BusinessesView() {
 
           return (
             <Card className={styles.statCard} key={stat.label}>
-              <div className={styles.statTop}>
+              <div className={styles.statIcon} data-tone={stat.tone}>
+                <Icon size={20} />
+              </div>
+
+              <div className={styles.statContent}>
                 <span className={styles.statLabel}>
                   {stat.label}
                 </span>
 
-                <span
-                  className={styles.statIcon}
-                  data-tone={stat.tone}
-                >
-                  <Icon size={19} aria-hidden />
+                <strong className={styles.statValue}>
+                  {stat.value}
+                </strong>
+
+                <span className={styles.statDescription}>
+                  {stat.description}
                 </span>
               </div>
-
-              <strong className={styles.statValue}>
-                {stat.value}
-              </strong>
-
-              <span className={styles.statHelper}>
-                {stat.helper}
-              </span>
             </Card>
           );
         })}
       </section>
 
+      {/* Businesses table */}
       <Card className={styles.tableCard}>
-        <div className={styles.tableHeading}>
+        <div className={styles.tableHeader}>
           <div>
-            <h2 className={styles.sectionTitle}>
-              Registered businesses
-            </h2>
-
-            <p className={styles.sectionDescription}>
-              View and manage all businesses registered on your platform.
+            <h2>Business Directory</h2>
+            <p>
+              Search and manage all businesses registered on RetailOS.
             </p>
           </div>
 
-          <span className={styles.totalBadge}>
-            {filteredBusinesses.length} businesses
+          <span className={styles.resultsCount}>
+            {filteredBusinesses.length} results
           </span>
         </div>
 
+        {/* Toolbar */}
         <div className={styles.toolbar}>
-          <div className={styles.searchBox}>
-            <Search size={17} aria-hidden />
+          <label className={styles.searchBox}>
+            <Search size={17} />
 
             <input
               type="search"
@@ -267,34 +263,12 @@ export function BusinessesView() {
               placeholder="Search business, owner, ID or email..."
               aria-label="Search businesses"
             />
-          </div>
+          </label>
 
           <div className={styles.filters}>
             <label className={styles.filterControl}>
-              <Filter size={15} aria-hidden />
+              <Filter size={15} />
 
-              <select
-                value={statusFilter}
-                onChange={(event) => {
-                  setStatusFilter(event.target.value);
-                  setCurrentPage(1);
-                }}
-                aria-label="Filter by status"
-              >
-                <option value="all">All statuses</option>
-
-                {businessStatuses.map((status) => (
-                  <option
-                    value={status.value}
-                    key={status.value}
-                  >
-                    {status.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className={styles.filterControl}>
               <select
                 value={typeFilter}
                 onChange={(event) => {
@@ -303,13 +277,10 @@ export function BusinessesView() {
                 }}
                 aria-label="Filter by business type"
               >
-                <option value="all">All types</option>
+                <option value="all">All Business Types</option>
 
                 {businessTypes.map((type) => (
-                  <option
-                    value={type.value}
-                    key={type.value}
-                  >
+                  <option key={type.value} value={type.value}>
                     {type.label}
                   </option>
                 ))}
@@ -323,13 +294,35 @@ export function BusinessesView() {
                   setPlanFilter(event.target.value);
                   setCurrentPage(1);
                 }}
-                aria-label="Filter by plan"
+                aria-label="Filter by subscription plan"
               >
-                <option value="all">All plans</option>
+                <option value="all">All Plans</option>
 
                 {businessPlans.map((plan) => (
-                  <option value={plan} key={plan}>
+                  <option key={plan} value={plan}>
                     {plan}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className={styles.filterControl}>
+              <select
+                value={statusFilter}
+                onChange={(event) => {
+                  setStatusFilter(event.target.value);
+                  setCurrentPage(1);
+                }}
+                aria-label="Filter by status"
+              >
+                <option value="all">All Statuses</option>
+
+                {businessStatuses.map((status) => (
+                  <option
+                    key={status.value}
+                    value={status.value}
+                  >
+                    {status.label}
                   </option>
                 ))}
               </select>
@@ -347,18 +340,18 @@ export function BusinessesView() {
           </div>
         </div>
 
+        {/* Table */}
         <div className={styles.tableScroll}>
           <table className={styles.businessTable}>
             <thead>
               <tr>
                 <th>Business</th>
-                <th>Business type</th>
+                <th>Owner / Contact</th>
+                <th>Business Type</th>
                 <th>Plan</th>
                 <th>Registered</th>
                 <th>Status</th>
-                <th className={styles.actionsHeading}>
-                  Actions
-                </th>
+                <th className={styles.actionsHeading}>Actions</th>
               </tr>
             </thead>
 
@@ -368,26 +361,31 @@ export function BusinessesView() {
                   <td>
                     <div className={styles.businessCell}>
                       <span className={styles.businessAvatar}>
-                        {business.name.charAt(0)}
+                        <Building2 size={18} />
                       </span>
 
-                      <span className={styles.businessInfo}>
+                      <div className={styles.businessInfo}>
                         <strong>{business.name}</strong>
-                        <small>
-                          {business.id} · {business.owner}
-                        </small>
-                      </span>
+                        <small>{business.id}</small>
+                      </div>
                     </div>
                   </td>
 
                   <td>
-                    <span className={styles.typeText}>
+                    <div className={styles.ownerCell}>
+                      <strong>{business.owner}</strong>
+                      <small>{business.email}</small>
+                    </div>
+                  </td>
+
+                  <td>
+                    <span className={styles.typeBadge}>
                       {businessTypeLabels[business.type]}
                     </span>
                   </td>
 
                   <td>
-                    <span className={styles.planBadge}>
+                    <span className={styles.planText}>
                       {business.plan}
                     </span>
                   </td>
@@ -403,7 +401,6 @@ export function BusinessesView() {
                       className={styles.statusBadge}
                       data-status={business.status}
                     >
-                      <span />
                       {businessStatusLabels[business.status]}
                     </span>
                   </td>
@@ -412,21 +409,12 @@ export function BusinessesView() {
                     <div className={styles.rowActions}>
                       <button
                         type="button"
-                        className={styles.viewButton}
+                        className={styles.iconButton}
                         onClick={() => setSelectedBusiness(business)}
                         aria-label={`View ${business.name}`}
+                        title="View details"
                       >
-                        <Eye size={15} />
-                        <span>View</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        className={styles.moreButton}
-                        onClick={() => setSelectedBusiness(business)}
-                        aria-label={`More details for ${business.name}`}
-                      >
-                        <MoreHorizontal size={18} />
+                        <Eye size={17} />
                       </button>
                     </div>
                   </td>
@@ -435,9 +423,9 @@ export function BusinessesView() {
 
               {paginatedBusinesses.length === 0 && (
                 <tr>
-                  <td colSpan={6}>
+                  <td colSpan={7}>
                     <div className={styles.emptyState}>
-                      <Building2 size={28} />
+                      <Building2 size={30} />
 
                       <strong>No businesses found</strong>
 
@@ -459,51 +447,26 @@ export function BusinessesView() {
           </table>
         </div>
 
-        <div className={styles.pagination}>
+        {/* Shared Pagination */}
+        <div className={styles.paginationWrapper}>
+          <Pagination
+            currentPage={safePage}
+            totalItems={filteredBusinesses.length}
+            pageSize={PAGE_SIZE}
+            onPageChange={setCurrentPage}
+          />
+        </div>
+
+        <div className={styles.tableFooter}>
           <span>
-            Showing{" "}
-            <strong>
-              {filteredBusinesses.length === 0
-                ? 0
-                : (safePage - 1) * PAGE_SIZE + 1}
-              –
-              {Math.min(
-                safePage * PAGE_SIZE,
-                filteredBusinesses.length,
-              )}
-            </strong>{" "}
-            of <strong>{filteredBusinesses.length}</strong> businesses
+            Showing <strong>{paginatedBusinesses.length}</strong> of{" "}
+            <strong>{filteredBusinesses.length}</strong> filtered businesses
           </span>
 
-          <div className={styles.pageControls}>
-            <button
-              type="button"
-              disabled={safePage <= 1}
-              onClick={() =>
-                setCurrentPage((page) => Math.max(1, page - 1))
-              }
-              aria-label="Previous page"
-            >
-              <ChevronLeft size={17} />
-            </button>
-
-            <span>
-              Page {safePage} of {totalPages}
-            </span>
-
-            <button
-              type="button"
-              disabled={safePage >= totalPages}
-              onClick={() =>
-                setCurrentPage((page) =>
-                  Math.min(totalPages, page + 1),
-                )
-              }
-              aria-label="Next page"
-            >
-              <ChevronRight size={17} />
-            </button>
-          </div>
+          <span className={styles.footerInfo}>
+            <Building2 size={15} />
+            {businesses.length} registered accounts
+          </span>
         </div>
       </Card>
 
@@ -512,6 +475,7 @@ export function BusinessesView() {
         Sample platform data · Changes are local to this preview
       </div>
 
+      {/* Business Detail Drawer */}
       {selectedBusiness && (
         <div
           className={styles.drawerBackdrop}
@@ -526,12 +490,9 @@ export function BusinessesView() {
           >
             <div className={styles.drawerHeader}>
               <div>
-                <span className={styles.drawerEyebrow}>
-                  BUSINESS DETAILS
-                </span>
-
+                <span>BUSINESS DETAILS</span>
                 <h2 id="business-detail-title">
-                  Business profile
+                  Business Profile
                 </h2>
               </div>
 
@@ -539,7 +500,7 @@ export function BusinessesView() {
                 type="button"
                 className={styles.closeButton}
                 onClick={() => setSelectedBusiness(null)}
-                aria-label="Close business details"
+                aria-label="Close details"
               >
                 <X size={19} />
               </button>
@@ -548,7 +509,7 @@ export function BusinessesView() {
             <div className={styles.drawerBody}>
               <div className={styles.profileBlock}>
                 <span className={styles.profileAvatar}>
-                  {selectedBusiness.name.charAt(0)}
+                  <Building2 size={24} />
                 </span>
 
                 <div>
@@ -559,14 +520,13 @@ export function BusinessesView() {
                     className={styles.statusBadge}
                     data-status={selectedBusiness.status}
                   >
-                    <span />
                     {businessStatusLabels[selectedBusiness.status]}
                   </span>
                 </div>
               </div>
 
               <section className={styles.detailSection}>
-                <h3>Business information</h3>
+                <h3>Business Information</h3>
 
                 <div className={styles.detailRow}>
                   <span>Business type</span>
@@ -594,7 +554,7 @@ export function BusinessesView() {
               </section>
 
               <section className={styles.detailSection}>
-                <h3>Owner contact</h3>
+                <h3>Owner Contact</h3>
 
                 <div className={styles.contactRow}>
                   <Mail size={16} />
@@ -608,14 +568,12 @@ export function BusinessesView() {
 
                 <div className={styles.contactRow}>
                   <MapPin size={16} />
-                  <span>
-                    {selectedBusiness.city}, Pakistan
-                  </span>
+                  <span>{selectedBusiness.city}, Pakistan</span>
                 </div>
               </section>
 
               <section className={styles.detailSection}>
-                <h3>Platform usage</h3>
+                <h3>Platform Usage</h3>
 
                 <div className={styles.usageGrid}>
                   <div>
@@ -636,14 +594,6 @@ export function BusinessesView() {
                   <strong>{selectedBusiness.lastActivity}</strong>
                 </div>
               </section>
-
-              <div className={styles.drawerNote}>
-                <ShieldCheck size={17} />
-                <p>
-                  Business account information is shown for platform
-                  administration only.
-                </p>
-              </div>
             </div>
 
             <div className={styles.drawerFooter}>
@@ -655,8 +605,8 @@ export function BusinessesView() {
                   onClick={() => setBusinessToChange(selectedBusiness)}
                 >
                   {selectedBusiness.status === "suspended"
-                    ? "Activate account"
-                    : "Suspend account"}
+                    ? "Activate Account"
+                    : "Suspend Account"}
                 </button>
               )}
 
@@ -672,19 +622,20 @@ export function BusinessesView() {
         </div>
       )}
 
+      {/* Confirmation Dialog */}
       {businessToChange && (
         <div className={styles.confirmBackdrop}>
           <div
             className={styles.confirmDialog}
             role="alertdialog"
             aria-modal="true"
-            aria-labelledby="business-confirm-title"
+            aria-labelledby="confirm-title"
           >
             <span className={styles.confirmIcon}>
               <ShieldCheck size={22} />
             </span>
 
-            <h2 id="business-confirm-title">
+            <h2 id="confirm-title">
               {businessToChange.status === "suspended"
                 ? "Activate this business?"
                 : "Suspend this business?"}
@@ -693,8 +644,7 @@ export function BusinessesView() {
             <p>
               You are about to change access for{" "}
               <strong>{businessToChange.name}</strong>.
-              This is a demo interaction; no platform account is
-              actually changed.
+              This is a demo interaction. No actual account will be changed.
             </p>
 
             <div className={styles.confirmActions}>
